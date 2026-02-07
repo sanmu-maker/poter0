@@ -1,0 +1,46 @@
+# 开发文件
+.vscode/**
+.vscode-test/**
+src/**
+.gitignore
+.yarnrc
+vsc-extension-quickstart.md
+**/tsconfig.json
+**/eslint.config.mjs
+**/*.map
+**/*.ts
+**/.vscode-test.*
+
+# 测试文件
+out/test/**
+test-output.txt
+unit_test_output*.txt
+
+# 文档和规范
+.kiro/**
+augment.cleaned.md
+项目概述.md
+PROJECT-SUMMARY.md
+RELEASE-CHECKLIST.md
+API-URL-GUIDE.md
+集成方案.md
+
+# Node 模块（开发依赖）
+node_modules/**/test/**
+node_modules/**/*.md
+node_modules/**/.npmignore
+node_modules/**/LICENSE
+node_modules/**/CHANGELOG.md
+node_modules/**/.github/**
+node_modules/**/.eslintrc
+node_modules/**/.nycrc
+node_modules/**/.travis.yml
+node_modules/**/Makefile
+node_modules/**/yarn.lock
+
+# 其他
+.DS_Store
+*.log
+npm-debug.log*
+*.vsix
+1

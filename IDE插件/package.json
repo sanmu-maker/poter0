@@ -1,0 +1,170 @@
+{
+  "name": "poter",
+  "displayName": "提示词优化器",
+  "description": "一款跨平台通用提示词优化插件，无缝兼容 VS Code、Cursor、Augment、Trae、Kiro、Windsurf 等主流 AI IDE 及 AI 编程插件。核心支持自定义 AI 模型，默认输出中文，同时兼容本地与云端主流模型，精准优化各 AI 编辑器输入框中的提示词内容",
+  "version": "0.0.2",
+  "icon": "resources/icons/icon128.png",
+  "publisher": "poter",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/pter/pter"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "poter.optimize",
+        "title": "Poter: 优化提示词"
+      },
+      {
+        "command": "poter.cancel",
+        "title": "Poter: 停止优化"
+      },
+      {
+        "command": "poter.undo",
+        "title": "Poter: 撤销优化"
+      },
+      {
+        "command": "poter.openConfig",
+        "title": "Poter: 打开配置面板"
+      },
+      {
+        "command": "poter.openTemplateManager",
+        "title": "Poter: 打开模板配置面板"
+      },
+      {
+        "command": "poter.selectTemplate",
+        "title": "Poter: 选择模板"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "poter.optimize",
+        "key": "ctrl+alt+p",
+        "mac": "cmd+alt+p"
+      },
+      {
+        "command": "poter.undo",
+        "key": "ctrl+alt+q",
+        "mac": "cmd+alt+q"
+      }
+    ],
+    "configuration": {
+      "title": "Poter 提示词优化器",
+      "properties": {
+        "poter.api.baseUrl": {
+          "type": "string",
+          "default": "https://api.openai.com/v1",
+          "description": "AI API 基础 URL（会自动添加 /chat/completions）"
+        },
+        "poter.api.model": {
+          "type": "string",
+          "default": "gpt-4",
+          "description": "AI 模型名称"
+        },
+        "poter.prompts.system": {
+          "type": "string",
+          "default": "",
+          "description": "系统提示词",
+          "editPresentation": "multilineText"
+        },
+        "poter.ui.enableNotifications": {
+          "type": "boolean",
+          "default": true,
+          "description": "是否显示通知"
+        },
+        "poter.behavior.restoreClipboard": {
+          "type": "boolean",
+          "default": true,
+          "description": "是否恢复剪贴板"
+        },
+        "poter.behavior.enableUndo": {
+          "type": "boolean",
+          "default": true,
+          "description": "是否启用撤销功能。启用后，可以使用快捷键 Ctrl+Alt+Q (macOS: Cmd+Alt+Q) 撤销上一次优化操作，恢复优化前的原始提示词"
+        },
+        "poter.behavior.maxPromptChars": {
+          "type": "number",
+          "default": 60000,
+          "description": "提示词最大字符限制"
+        },
+        "poter.behavior.terminalScope": {
+          "type": "string",
+          "default": "all",
+          "enum": [
+            "all",
+            "terminalOnly",
+            "disableTerminal"
+          ],
+          "enumDescriptions": [
+            "在所有支持的编辑器和终端中生效",
+            "仅在终端中生效",
+            "禁用终端支持，仅在编辑器中生效"
+          ],
+          "description": "终端作用域"
+        },
+        "poter.context.enableWorkspaceIndex": {
+          "type": "boolean",
+          "default": true,
+          "description": "是否启用工作区索引"
+        },
+        "poter.context.workspaceIndexMaxFiles": {
+          "type": "number",
+          "default": 2000,
+          "description": "索引最大文件数"
+        },
+        "poter.context.workspaceIndexMaxChars": {
+          "type": "number",
+          "default": 60000,
+          "description": "索引最大字符数"
+        },
+        "poter.context.workspaceIndexExcludeGlobs": {
+          "type": "array",
+          "default": [
+            "node_modules",
+            ".git",
+            "dist",
+            "build",
+            ".vscode",
+            "out"
+          ],
+          "description": "排除的 glob 模式"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/axios": "^0.9.36",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "22.x",
+    "@types/vscode": "^1.85.0",
+    "@vscode/test-cli": "^0.0.12",
+    "@vscode/test-electron": "^2.5.2",
+    "eslint": "^9.39.2",
+    "fast-check": "^4.5.3",
+    "sharp": "^0.34.5",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.52.0"
+  },
+  "dependencies": {
+    "axios": "^1.13.2"
+  }
+}

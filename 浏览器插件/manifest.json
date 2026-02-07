@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "poter",
+  "version": "2.0.0",
+  "description": "智能优化您的 AI 提示词，提升对话质量",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": ["storage"],
+  "host_permissions": ["<all_urls>"],
+  "action": {
+    "default_title": "poter"
+  },
+  "background": {
+    "service_worker": "service_worker.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": [
+        "gm-polyfill.js",
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

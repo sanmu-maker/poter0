@@ -1,0 +1,12 @@
+node_modules
+out
+*.vsix
+*.log
+.DS_Store
+.vscode-test
+test-output.txt
+unit_test_output*.txt
+dist
+build
+*.map
+1
